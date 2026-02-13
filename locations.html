@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Collected Locations</title>
+</head>
+<body>
+  <h2>Collected Locations</h2>
+  <button onclick="loadLocations()">Refresh</button>
+  <table border="1" cellpadding="5" id="locTable">
+    <thead>
+      <tr><th>ID</th><th>Latitude</th><th>Longitude</th><th>Time</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <script>
+    async function loadLocations() {
+      const res = await fetch('https://render.com/docs/node-version/all-locations');
+      const data = await res.json();
+      const tbody = document.querySelector('#locTable tbody');
+      tbody.innerHTML = '';
+      Object.entries(data).forEach(([id, loc]) => {
+        if (loc) {
+          const link = `track.html?id=${id}`;
+          tbody.innerHTML += `<tr><td><a href="${link}" target="_blank">${id}</a></td><td>${loc.lat}</td><td>${loc.lng}</td><td>${new Date(loc.time).toLocaleString()}</td></tr>`;
+        }
+      });
+    }
+    loadLocations();
+  </script>
+</body>
+</html>

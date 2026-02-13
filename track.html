@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Location Tracker</title>
+</head>
+<body>
+  <h2>Loading...</h2>
+  <script>
+    // Get id from query string
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    if (!id) {
+      document.body.innerHTML = '<h2>Invalid link</h2>';
+    } else {
+      // Try to get geolocation
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          fetch('https://render.com/docs/node-version/collect-location', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id,
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude
+            })
+          })
+          .then(() => {
+            document.body.innerHTML = '<h2>Location sent. Thank you!</h2>';
+          });
+        },
+        () => {
+          document.body.innerHTML = '<h2>Location permission denied.</h2>';
+        }
+      );
+    }
+  </script>
+</body>
+</html>

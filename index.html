@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Share Location</title>
+</head>
+<body>
+
+
+<h2>Generate a tracking link</h2>
+<button id="generateBtn">Generate Link</button>
+<div id="linkContainer" style="margin-top:20px;"></div>
+
+<script>
+const backendUrl = "https://render.com/docs/node-version";
+const generateBtn = document.getElementById("generateBtn");
+const linkContainer = document.getElementById("linkContainer");
+
+generateBtn.onclick = async function() {
+  // Request a unique link from backend
+  const res = await fetch(`${backendUrl}/generate-link`);
+  const data = await res.json();
+  const link = `${window.location.origin}/track.html?id=${data.id}`;
+  linkContainer.innerHTML = `<p>Share this link: <a href="${link}" target="_blank">${link}</a></p>`;
+};
+</script>
+
+</body>
+</html>
